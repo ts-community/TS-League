@@ -31,11 +31,6 @@ jobs:
           node-version: lts/*
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
-      - name: Resolver ws 8.23.2 (temporal)
-        run: |
-          npm view ws@8.23.2 dist.integrity
-          pnpm update ws@8.23.2 --depth 10 --lockfile-only
-          git diff -- package.json pnpm-lock.yaml
       - name: Instalar dependencias
         run: pnpm install --frozen-lockfile
       - name: Comprobar sintaxis
