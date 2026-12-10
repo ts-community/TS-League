@@ -14,16 +14,17 @@ async function renderTemplate(templateName, data) {
   }
 
   const browser = await puppeteer.launch({ headless: true })
-  const page = await browser.newPage()
-  await page.setContent(html, { waitUntil: 'networkidle0' })
+  try {
+    const page = await browser.newPage()
+    await page.setContent(html, { waitUntil: 'networkidle0' })
 
-  const element = await page.$(`#capture`)
+    const element = await page.$(`#capture`)
+    if (!element) throw new Error(`No se encontró el elemento con id "capture"`)
 
-if (!element) throw new Error(`No se encontró el elemento con id "capture"`)
-
-  const buffer = await element.screenshot({ type: 'png' })
-  await browser.close()
-  return buffer
+    return await element.screenshot({ type: 'png' })
+  } finally {
+    await browser.close()
+  }
 }
 
 async function generateImage(templateName, data) {
