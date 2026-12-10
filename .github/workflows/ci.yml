@@ -36,4 +36,4 @@ jobs:
       - name: Comprobar sintaxis
         run: find . -name '*.js' -not -path './node_modules/*' -print0 | xargs -0 -r -n1 node --check
       - name: Pruebas unitarias
-        run: node --test test/render.test.js
+        run: node --test test/*.test.js
